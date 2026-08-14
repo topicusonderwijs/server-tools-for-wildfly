@@ -20,12 +20,33 @@
 	<modules>
 		<module>archives</module>
 		<module>as</module>
-		<module>wtp</module>
 		<module>jmx</module>
-		<module>site</module>
-		<module>jacoco-report</module>
 	</modules>
 	<repositories>
+		<!-- Topicus: retarget to Eclipse 2026-06 (4.40). Used with -Dno-target-platform,
+		     which disables the parent pom's Maven-artifact-based target platform so Tycho
+		     resolves against these p2 repositories instead. -->
+		<repository>
+			<id>eclipse-2026-06</id>
+			<layout>p2</layout>
+			<url>https://download.eclipse.org/releases/2026-06/</url>
+		</repository>
+		<!-- Third-party (Orbit) bundles the adapter Require-Bundles under their legacy
+		     symbolic names: org.apache.commons.exec/io, httpcomponents.*, org.apache.ant. -->
+		<repository>
+			<id>orbit-2026-06</id>
+			<layout>p2</layout>
+			<url>https://download.eclipse.org/tools/orbit/simrel/orbit-aggregation/2026-06/</url>
+		</repository>
+		<!-- Orbit 4.40 dropped org.apache.commons.exec entirely and renamed
+		     org.apache.commons.io -> org.apache.commons.commons-io. The adapter's manifests
+		     still Require-Bundle the legacy names, so mirror those two bundles ourselves.
+		     Local scratch repo for now; productise as part of our own p2 site. -->
+		<repository>
+			<id>legacy-orbit-mirror</id>
+			<layout>p2</layout>
+			<url>${legacy.orbit.mirror.url}</url>
+		</repository>
 		<repository>
 			<id>jbosstools-base</id>
 			<layout>p2</layout>
